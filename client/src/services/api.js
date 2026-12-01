@@ -54,3 +54,24 @@ export function getBookById(id, signal) {
 export function getGenres(signal) {
   return request("/genres", { signal });
 }
+
+
+export function loginUser(credentials) {
+  return request("/auth/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(credentials),
+  });
+}
+
+export function registerUser(userData) {
+  return request("/auth/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
+}
